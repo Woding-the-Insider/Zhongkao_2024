@@ -12,7 +12,7 @@ namespace 中考倒计时2024
         }
         private void MainPage_Load(object sender, EventArgs e)
         {
-            string UserBackgroundPath="";
+            string UserBackgroundPath = "";
             BackgroundImageLayout = ImageLayout.Stretch;
             string UserBackgroundConfigPath = Application.UserAppDataPath + @"\user.dat";
             if (!File.Exists(UserBackgroundConfigPath))
@@ -54,10 +54,10 @@ namespace 中考倒计时2024
                 if (UserBackgroundPath != "") BackgroundImage = new Bitmap(UserBackgroundPath);
                 else BackgroundImage = null;
             }
-            System.Windows.Forms.Timer CloseTimer = new System.Windows.Forms.Timer();
-            CloseTimer.Interval = 1800000; //30分钟
-            CloseTimer.Tick += new EventHandler(CloseTimer_Tick);
-            CloseTimer.Start();
+            //System.Windows.Forms.Timer CloseTimer = new System.Windows.Forms.Timer();
+            //CloseTimer.Interval = 1800000; //30分钟
+            //CloseTimer.Tick += new EventHandler(CloseTimer_Tick);
+            //CloseTimer.Start();
             DaysBeforeExam.Visible = true;
             StaticText.Visible = true;
             StaticText2.Visible = true;
@@ -70,6 +70,7 @@ namespace 中考倒计时2024
             if (Distance > 0)
             {
                 DaysBeforeExam.Text = Distance.ToString();
+                OpenFloatingWindow.Visible = true;
             }
             else if (Distance >= -1)
             {
@@ -134,6 +135,21 @@ namespace 中考倒计时2024
             var NewWindow = new ChooseBackgroundWindow();
             NewWindow.ShowDialog();
         }
-        
+
+        private void OpenFloatingWindow_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            var NewWindow = new FloatingWindow();
+            NewWindow.ShowDialog();
+            try
+            {
+                this.Show();
+            }
+            catch (System.ObjectDisposedException)
+            {
+                
+            }
+            
+        }
     }
 }
